@@ -1,0 +1,7 @@
+refs:
+  - url: "https://jupyter-server.readthedocs.io/en/latest/operators/public-server.html"
+    rights: "public documentation, linked not copied"
+  - url: "https://jupyter-server.readthedocs.io/en/latest/other/full-config.html"
+    rights: "public documentation, linked not copied"
+  - url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/frame-ancestors"
+    rights: "public documentation, linked not copied"

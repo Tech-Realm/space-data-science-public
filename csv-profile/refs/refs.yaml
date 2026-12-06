@@ -1,0 +1,5 @@
+refs:
+  - url: "https://docs.python.org/3/library/statistics.html"
+    rights: "public documentation, linked not copied"
+  - url: "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html"
+    rights: "public documentation, linked not copied"

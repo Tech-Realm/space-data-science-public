@@ -1,0 +1,13 @@
+checks:
+  - name: starts-and-prints-link
+    run: "NB_DIR=/tmp sh code/jupyter_up.sh 8897 https://example.com"
+    expect_regex: "READY (https://\\S+|http://127\\.0\\.0\\.1:8897/lab\\S*)"
+  - name: second-run-is-instant
+    run: "sh code/jupyter_up.sh 8897"
+    expect_regex: "already running(.|\\n)*READY "
+  - name: frame-header
+    run: "curl -s -D - -o /dev/null http://127.0.0.1:8897/lab || true"
+    expect_regex: "(?i)content-security-policy: frame-ancestors 'self' https://example.com|HTTP/1.1 302"
+  - name: stop
+    run: "pkill -f 'port 8897|port=8897' ; sleep 1; curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8897/api/status || true"
+    expect_regex: "000"

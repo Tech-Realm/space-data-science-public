@@ -1,0 +1,29 @@
+name: jupyter-lab
+version: 1.0.0
+category: data-science
+summary: "start JupyterLab in the background on any machine (remote, headless, a LogicPacks machine), wait until it answers and print a working link; embeddable in your own page"
+needs: {env: [], tools: [sh, curl]}
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec, written from the public Jupyter Server documentation"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: jupyter-running-link
+outcome: "JupyterLab running in the background and a link that opens it"
+inputs: "optional port (default 8888), optional extra origins allowed to frame it; NB_DIR for the notebook folder"
+tools: [sh, curl, jupyter or uvx]
+compute: own
+domain_knowledge: "headless Jupyter: background start that survives the terminal, readiness via /api/status, token vs proxy auth, frame-ancestors CSP for embedding, finding the token URL of a running server"
+verification: L2
+evidence: "outcome/EVIDENCE.md"
+compatibility: "Linux and macOS with sh + curl; Jupyter installed or uv (uvx) available. LogicPacks machines: built in."
+routes:
+  - id: background
+    cost: free
+    run: sh code/jupyter_up.sh
+    needs: {tools: [sh, curl]}
+    description: "JupyterLab in the background; prints READY <link>"
+paid_required: false
+own_route: background
+authored_by: agent:machines

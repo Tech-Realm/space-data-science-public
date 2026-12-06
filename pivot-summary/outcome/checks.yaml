@@ -1,0 +1,4 @@
+checks:
+  - name: pivot-fixture
+    run: "python3 code/pivot.py outcome/fixtures/s.csv --rows region --cols month --value amount"
+    expect_regex: "\\| region \\| Feb \\| Jan \\|\\n\\|---\\|---:\\|---:\\|\\n\\| North \\| 150 \\| 120 \\|\\n\\| South \\| 60 \\| 80 \\|"

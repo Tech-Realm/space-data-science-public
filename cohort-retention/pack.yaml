@@ -1,0 +1,31 @@
+name: cohort-retention
+version: 1.0.0
+category: data-science
+summary: "build a monthly cohort retention table from user activity events"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public documentation and standard practice"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: cohort-retention-table
+outcome: "build a monthly cohort retention table from user activity events"
+inputs: "events CSV (user_id,date)"
+tools: [python3]
+compute: own
+domain_knowledge: "cohort = first active month; retention = share of cohort active N months later"
+verification: L2
+evidence: "outcome/results.json (run r_4a0f23c8d7, route python-stdlib, 2026-12-04; 1 checks passed)"
+reliability: "3/3"
+cost: "measured: ~0.04s local compute per run, API $0 (free route python-stdlib)"
+compatibility: "macOS, Linux, Windows; Python 3.9+ stdlib only"
+routes:
+  - id: python-stdlib
+    cost: free
+    run: python3 code/cohorts.py --help
+    needs: {tools: [python3]}
+    description: "our stdlib script on any machine with Python 3.9+"
+paid_required: false
+own_route: python-stdlib
+authored_by: agent:content

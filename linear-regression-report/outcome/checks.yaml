@@ -1,0 +1,7 @@
+checks:
+  - name: exact-line
+    run: "python3 code/regress.py outcome/fixtures/ad.csv --x ad_spend --y sales"
+    expect_regex: "n 5 slope 2\\.0000 intercept 3\\.0000 r2 1\\.0000"
+  - name: noisy
+    run: "python3 code/regress.py outcome/fixtures/noisy.csv --x x --y y"
+    expect_regex: "slope 1\\.9000 intercept 0\\.3000 r2 0\\.9"

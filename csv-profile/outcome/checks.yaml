@@ -1,0 +1,4 @@
+checks:
+  - name: profile-fixture
+    run: "python3 code/profile.py outcome/fixtures/d.csv"
+    expect_regex: "rows 4\\nid numeric missing=0 distinct=4 min=1 mean=2\\.5 max=4\\ncity text missing=1 distinct=2\\nage numeric missing=1 distinct=3 min=25 mean=31\\.6667 max=40"

@@ -1,0 +1,4 @@
+checks:
+  - name: cohort-fixture
+    run: "python3 code/cohorts.py outcome/fixtures/e.csv"
+    expect_regex: "\\| 2026-09 \\| 3 \\| 100% \\| 33% \\| 33% \\|\\n\\| 2026-10 \\| 2 \\| 100% \\| 50% \\|"

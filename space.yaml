@@ -1,0 +1,9 @@
+id: data-science-public
+title: "Data science (public packs)"
+category: data-growth
+category_title: "Data & growth"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the data-science space: 7 complete public packs."
+license: MIT
+env: []

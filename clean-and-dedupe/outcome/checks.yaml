@@ -1,0 +1,4 @@
+checks:
+  - name: dedupe-fixture
+    run: "mkdir -p out && python3 code/clean.py outcome/fixtures/m.csv out/clean.csv --key email && cat out/clean.csv"
+    expect_regex: "in 3 out 2 dropped 1[\\s\\S]*Ali Khan,ali@example.com,03001112222"

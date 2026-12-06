@@ -1,0 +1,4 @@
+checks:
+  - name: forecast-fixture
+    run: "python3 code/forecast.py outcome/fixtures/y.csv"
+    expect_regex: "mae naive 1\\.667\\nmae moving_average 1\\.333\\nmae ses 1\\.\\d+\\nbest moving_average forecast 14\\.00, 14\\.00, 14\\.00"

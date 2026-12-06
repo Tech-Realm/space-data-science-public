@@ -1,0 +1,7 @@
+checks:
+  - name: ab-significant
+    run: "python3 code/abtest.py --na 1000 --ca 100 --nb 1000 --cb 130"
+    expect_regex: "lift \\+30\\.0%\\nz 2\\.\\d+ p 0\\.0[34]\\d\\d[\\s\\S]*significant yes"
+  - name: ab-not-significant
+    run: "python3 code/abtest.py --na 200 --ca 20 --nb 200 --cb 24"
+    expect_regex: "significant no"

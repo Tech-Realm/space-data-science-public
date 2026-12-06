@@ -1,0 +1,31 @@
+name: ab-test-significance
+version: 1.0.0
+category: data-science
+summary: "decide if an A/B test result is significant with a two-proportion z-test and a confidence interval"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public documentation and standard practice"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: ab-test-readout
+outcome: "decide if an A/B test result is significant with a two-proportion z-test and a confidence interval"
+inputs: "visitors and conversions for A and B"
+tools: [python3]
+compute: own
+domain_knowledge: "two-proportion z-test with pooled SE; 95% CI with unpooled SE"
+verification: L2
+evidence: "outcome/results.json (run r_c424b097a4, route python-stdlib, 2026-12-04; 2 checks passed)"
+reliability: "3/3"
+cost: "measured: ~0.1s local compute per run, API $0 (free route python-stdlib)"
+compatibility: "macOS, Linux, Windows; Python 3.9+ stdlib only"
+routes:
+  - id: python-stdlib
+    cost: free
+    run: python3 code/abtest.py --help
+    needs: {tools: [python3]}
+    description: "our stdlib script on any machine with Python 3.9+"
+paid_required: false
+own_route: python-stdlib
+authored_by: agent:content
