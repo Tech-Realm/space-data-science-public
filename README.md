@@ -5,17 +5,17 @@
 <!-- lp:generated:start -->
 ## Packs
 
+### data-growth
+
+| Pack | Version | Summary | Keys (env names) | Checks |
+|---|---|---|---|---|
+| [data-science-toolkit](data-science-toolkit/) | 1.0.0 | 7 small data science tools in one pack, each with its own spec, fixture and check: ab-test-significance, clean-and-dedupe, cohort-retention, csv-profile, linear-regression-report, pivot-summary, time-series-forecast. | - | L2 test-verified · 9/9 via local · reliability 3/3 |
+
 ### data-science
 
 | Pack | Version | Summary | Keys (env names) | Checks |
 |---|---|---|---|---|
-| [ab-test-significance](ab-test-significance/) | 1.0.0 | decide if an A/B test result is significant with a two-proportion z-test and a confidence interval | - | L2 test-verified · 2/2 via python-stdlib · reliability 10/10 |
-| [clean-and-dedupe](clean-and-dedupe/) | 1.0.0 | clean a CSV: trim whitespace, normalise case and phone/email formats, and drop duplicate records | - | L2 test-verified · 1/1 via python-stdlib · reliability 10/10 |
-| [cohort-retention](cohort-retention/) | 1.0.0 | build a monthly cohort retention table from user activity events | - | L2 test-verified · 1/1 via python-stdlib · reliability 10/10 |
-| [csv-profile](csv-profile/) | 1.0.0 | profile a CSV: row count, types, missing values, distinct counts and min/mean/max per column | - | L2 test-verified · 1/1 via python-stdlib · reliability 10/10 |
-| [linear-regression-report](linear-regression-report/) | 1.0.0 | fit a simple linear regression on two CSV columns and report slope, intercept and R-squared | - | L2 test-verified · 2/2 via python-stdlib · reliability 10/10 |
-| [pivot-summary](pivot-summary/) | 1.0.0 | summarise a CSV by one or two columns (sum, count, mean) into a markdown pivot table | - | L2 test-verified · 1/1 via python-stdlib · reliability 10/10 |
-| [time-series-forecast](time-series-forecast/) | 1.0.0 | forecast the next periods of a series with moving average and simple exponential smoothing baselines, scored by MAE | - | L2 test-verified · 1/1 via python-stdlib · reliability 10/10 |
+| [jupyter-lab](jupyter-lab/) | 1.0.0 | start JupyterLab in the background on any machine (remote, headless, a LogicPacks machine), wait until it answers and print a working link; embeddable in your own page | - | L1 executed · 4/4 via background · reliability 1/1 |
 
 Keys this space uses (names only; values stay in each user's vault): none
 

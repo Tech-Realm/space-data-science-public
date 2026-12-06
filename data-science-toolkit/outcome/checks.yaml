@@ -1,0 +1,12 @@
+checks:
+  - {"name": "ab-test-significance.ab-significant", "run": "cd tools/ab-test-significance && { python3 code/abtest.py --na 1000 --ca 100 --nb 1000 --cb 130 ; }", "expect_regex": "lift \\+30\\.0%\\nz 2\\.\\d+ p 0\\.0[34]\\d\\d[\\s\\S]*significant yes"}
+  - {"name": "ab-test-significance.ab-not-significant", "run": "cd tools/ab-test-significance && { python3 code/abtest.py --na 200 --ca 20 --nb 200 --cb 24 ; }", "expect_regex": "significant no"}
+  - {"name": "clean-and-dedupe.dedupe-fixture", "run": "cd tools/clean-and-dedupe && { mkdir -p out && python3 code/clean.py outcome/fixtures/m.csv out/clean.csv --key email && cat out/clean.csv ; }", "expect_regex": "in 3 out 2 dropped 1[\\s\\S]*Ali Khan,ali@example.com,03001112222"}
+  - {"name": "cohort-retention.cohort-fixture", "run": "cd tools/cohort-retention && { python3 code/cohorts.py outcome/fixtures/e.csv ; }", "expect_regex": "\\| 2026-09 \\| 3 \\| 100% \\| 33% \\| 33% \\|\\n\\| 2026-10 \\| 2 \\| 100% \\| 50% \\|"}
+  - {"name": "csv-profile.profile-fixture", "run": "cd tools/csv-profile && { python3 code/profile.py outcome/fixtures/d.csv ; }", "expect_regex": "rows 4\\nid numeric missing=0 distinct=4 min=1 mean=2\\.5 max=4\\ncity text missing=1 distinct=2\\nage numeric missing=1 distinct=3 min=25 mean=31\\.6667 max=40"}
+  - {"name": "linear-regression-report.exact-line", "run": "cd tools/linear-regression-report && { python3 code/regress.py outcome/fixtures/ad.csv --x ad_spend --y sales ; }", "expect_regex": "n 5 slope 2\\.0000 intercept 3\\.0000 r2 1\\.0000"}
+  - {"name": "linear-regression-report.noisy", "run": "cd tools/linear-regression-report && { python3 code/regress.py outcome/fixtures/noisy.csv --x x --y y ; }", "expect_regex": "slope 1\\.9000 intercept 0\\.3000 r2 0\\.9"}
+  - {"name": "pivot-summary.pivot-fixture", "run": "cd tools/pivot-summary && { python3 code/pivot.py outcome/fixtures/s.csv --rows region --cols month --value amount ; }", "expect_regex": "\\| region \\| Feb \\| Jan \\|\\n\\|---\\|---:\\|---:\\|\\n\\| North \\| 150 \\| 120 \\|\\n\\| South \\| 60 \\| 80 \\|"}
+  - {"name": "time-series-forecast.forecast-fixture", "run": "cd tools/time-series-forecast && { python3 code/forecast.py outcome/fixtures/y.csv ; }", "expect_regex": "mae naive 1\\.667\\nmae moving_average 1\\.333\\nmae ses 1\\.\\d+\\nbest moving_average forecast 14\\.00, 14\\.00, 14\\.00"}
+rubric:
+  - "Each tool's result is correct on a file of your own."
